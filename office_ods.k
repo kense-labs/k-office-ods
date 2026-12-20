@@ -1,7 +1,7 @@
 namespace office_ods;
 
 import std;
-import .internal.core;
+import .internal.office_ods_core;
 
 struct SheetInfo {
     ok:          bool = false,
@@ -24,7 +24,7 @@ fn read_sheet(rows: i64, cols: i64, non_empty: i64, has_macro: bool) -> SheetInf
     if rows <= 0 || cols <= 0 || non_empty < 0 {
         return SheetInfo { ok: false, rc: 1, .. };
     }
-    let total_cells = core::total_area(rows, cols);
+    let total_cells = office_ods_core::total_area(rows, cols);
     if non_empty > total_cells {
         return SheetInfo { ok: false, rc: 1, .. };
     }
