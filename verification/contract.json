@@ -1,0 +1,8 @@
+{
+  "scope": "OpenDocument 电子表格（ODS）工作表维度与空单元解析器，校验行列数上限与非空单元格统计。",
+  "domain": "工作表行数、列数、非空单元数与不支持宏标记共 48 组 ODS 工作表验证。",
+  "mutant": [
+    "    if non_empty > total_cells {",
+    "    if non_empty > total_cells + 50 {"
+  ]
+}
