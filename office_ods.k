@@ -10,14 +10,14 @@ struct SheetInfo {
     empty_cells: i64  = 0,
 }
 
-fn ods_diagnostic(rc: i64) -> const u8[:] {
+inline fn ods_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ods_sheet_bounds"; }
     if rc == 2 { return "unsupported_ods_macro_sheet"; }
     return "unknown_error";
 }
 
-fn read_sheet(rows: i64, cols: i64, non_empty: i64, has_macro: bool) -> SheetInfo {
+inline fn read_sheet(rows: i64, cols: i64, non_empty: i64, has_macro: bool) -> SheetInfo {
     if has_macro {
         return SheetInfo { ok: false, rc: 2, .. };
     }
